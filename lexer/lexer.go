@@ -11,3 +11,17 @@ func New(input string) *Lexer {
 	l := &Lexer{input: input}
 	return l
 }
+
+// The purpose of readChar is to give us the next
+// character and advance our position in the input
+// string.
+func (l *Lexer) readChar() {
+	if l.readPosition >= len(l.input) {
+		l.ch = 0
+	} else {
+		l.ch = l.input[l.readPosition]
+	}
+
+	l.position = l.readPosition
+	l.readPosition += 1
+}
